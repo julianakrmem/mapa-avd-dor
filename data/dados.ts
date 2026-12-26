@@ -23,16 +23,25 @@ export interface Atividade {
   dicas: Dicas;
 }
 
+export interface Referencia {
+  /** o que esta fonte sustenta, em linguagem simples */
+  sustenta: string;
+  citacao: string;
+  url: string;
+}
+
 export interface Dados {
   versao: string;
   pilares: Record<PilarId, { titulo: string; descricao: string }>;
   demandas: Demanda[];
   atividades: Atividade[];
   atencaoClinica: { geral: string[]; sinaisDeAlerta: string[]; aviso: string };
+  referencias: Referencia[];
+  limiteEvidencia: string;
 }
 
 export const DADOS: Dados = {
-  versao: "0.1.0",
+  versao: "0.2.0",
 
   pilares: {
     energia: {
@@ -157,6 +166,62 @@ export const DADOS: Dados = {
           "Prefira torneiras e maçanetas de alavanca quando possível."
         ]
       }
+    },
+    {
+      id: "medo_piorar",
+      rotulo: "Medo de piorar a dor",
+      dicas: {
+        energia: [
+          "Comece pela versão mais leve da tarefa e aumente aos poucos, em vez de esperar a dor sumir para voltar a fazer.",
+          "Anote o que você conseguiu fazer hoje: ver o progresso ajuda mais do que medir só a dor."
+        ],
+        adaptacao: [
+          "Tenha um plano para os dias de crise, com a versão mínima da tarefa já pensada.",
+          "Se o medo está travando atividades importantes, converse com a equipe de saúde: isso faz parte do tratamento da dor."
+        ]
+      }
+    },
+    {
+      id: "dormi_mal",
+      rotulo: "Dormi mal / acordei cansado(a)",
+      dicas: {
+        energia: [
+          "Nos dias de sono ruim, reduza a lista ao essencial e adie o que pode esperar.",
+          "Um cochilo curto no começo da tarde ajuda mais do que dormir até tarde de manhã."
+        ],
+        adaptacao: [
+          "Mantenha horário parecido para deitar e levantar, inclusive no fim de semana.",
+          "Deixe o quarto escuro e fresco, e evite tela na cama."
+        ]
+      }
+    },
+    {
+      id: "sem_ajuda",
+      rotulo: "Estou sem ajuda em casa",
+      dicas: {
+        energia: [
+          "Escolha uma tarefa por dia para fazer bem feita e aceite o resto mais ou menos.",
+          "Guarde energia para o que só você pode fazer; o resto pode ser simplificado."
+        ],
+        adaptacao: [
+          "Deixe os objetos de uso frequente sempre no mesmo lugar, ao alcance da mão.",
+          "Serviços de entrega, marmita congelada e ajuda pontual de vizinho ou família também são adaptação."
+        ]
+      }
+    },
+    {
+      id: "vergonha_ajuda",
+      rotulo: "Vergonha de pedir ajuda",
+      dicas: {
+        energia: [
+          "Peça ajuda na parte mais pesada e fique com a parte que você consegue fazer: dividir não é desistir.",
+          "Combine antes quem faz o quê, para não precisar pedir na hora da dor."
+        ],
+        adaptacao: [
+          "Um bilhete na geladeira com as tarefas da semana deixa o pedido impessoal e mais fácil.",
+          "Leve este plano para a consulta: ele mostra para a equipe, sem você precisar explicar tudo."
+        ]
+      }
     }
   ],
 
@@ -275,6 +340,123 @@ export const DADOS: Dados = {
           "Carregador ergonômico distribui melhor o peso do que segurar só nos braços."
         ]
       }
+    },
+    {
+      id: "dirigir",
+      nome: "Dirigir",
+      categoria: "Vida na comunidade",
+      demandas: ["sentado_prolongado", "medo_piorar"],
+      dicas: {
+        energia: [
+          "Em viagens longas, pare a cada hora para sair do carro e se movimentar um pouco.",
+          "Evite dirigir nos horários de pico, quando o tempo sentado aumenta."
+        ],
+        adaptacao: [
+          "Ajuste o banco para alcançar os pedais sem esticar demais as pernas e apoiar bem as costas.",
+          "Uma almofada lombar ajuda em trajetos longos.",
+          "Se a dor ou o remédio deixam você sonolento(a) ou com reflexo lento, não dirija e converse com a equipe de saúde."
+        ]
+      }
+    },
+    {
+      id: "dormir",
+      nome: "Dormir e descansar",
+      categoria: "Autocuidado",
+      demandas: ["dormi_mal", "fadiga_rapida"],
+      dicas: {
+        energia: [
+          "Mantenha horário parecido para deitar e levantar, inclusive no fim de semana.",
+          "Evite cafeína no fim da tarde e refeições pesadas perto da hora de dormir."
+        ],
+        adaptacao: [
+          "Travesseiro entre os joelhos, deitado(a) de lado, costuma aliviar quadril e lombar.",
+          "Colchão muito mole ou muito duro pode piorar a dor: teste antes de trocar.",
+          "Levante-se apoiando as mãos e sentando na beira da cama antes de ficar em pé."
+        ]
+      }
+    },
+    {
+      id: "transporte",
+      nome: "Usar transporte público",
+      categoria: "Vida na comunidade",
+      demandas: ["em_pe_prolongado", "carregar_peso", "medo_piorar"],
+      dicas: {
+        energia: [
+          "Prefira horários fora do pico, quando dá para sentar.",
+          "Planeje o trajeto com menos baldeações, mesmo que demore um pouco mais."
+        ],
+        adaptacao: [
+          "Use mochila nas duas alças em vez de sacola numa mão só.",
+          "Sente-se perto da porta para não precisar atravessar o veículo em movimento.",
+          "Peça o assento preferencial se você tem direito: ele existe para isso."
+        ]
+      }
+    },
+    {
+      id: "higiene_oral",
+      nome: "Escovar os dentes e cuidar do cabelo",
+      categoria: "Autocuidado",
+      demandas: ["em_pe_prolongado", "bracos_elevados", "forca_preensao"],
+      dicas: {
+        energia: [
+          "Faça sentado(a) num banquinho em frente à pia, sem pressa."
+        ],
+        adaptacao: [
+          "Escova elétrica exige menos força e menos movimento repetitivo.",
+          "Apoie o cotovelo na pia ou na bancada para pentear o cabelo sem cansar o ombro.",
+          "Engrossador de cabo ajuda a segurar escova, pente e barbeador."
+        ]
+      }
+    },
+    {
+      id: "celular",
+      nome: "Usar o celular",
+      categoria: "Trabalho e estudo",
+      demandas: ["movimentos_repetitivos", "sentado_prolongado"],
+      dicas: {
+        energia: [
+          "Faça pausas curtas para soltar as mãos e olhar para longe.",
+          "Use mensagem de voz quando digitar estiver pesando."
+        ],
+        adaptacao: [
+          "Apoie o celular numa mesa ou suporte em vez de segurar com o pescoço curvado.",
+          "Aumente o tamanho da fonte e use o comando de voz do aparelho."
+        ]
+      }
+    },
+    {
+      id: "escada",
+      nome: "Subir e descer escada",
+      categoria: "Vida na comunidade",
+      demandas: ["carregar_peso", "medo_piorar", "fadiga_rapida"],
+      dicas: {
+        energia: [
+          "Suba um degrau por vez e descanse no patamar, sem pressa.",
+          "Junte tudo o que precisa levar para subir uma vez só, com carga leve."
+        ],
+        adaptacao: [
+          "Use o corrimão e deixe uma mão livre para ele.",
+          "Sapato fechado e antiderrapante dá mais segurança do que chinelo.",
+          "Se a escada virou um problema diário, converse com a equipe de saúde sobre adaptações em casa."
+        ]
+      }
+    },
+    {
+      id: "animal",
+      nome: "Cuidar de animal de estimação",
+      categoria: "Cuidado com outras pessoas",
+      demandas: ["abaixar_agachar", "carregar_peso", "fadiga_rapida"],
+      dicas: {
+        energia: [
+          "Passeios curtos e mais frequentes cansam menos do que um passeio longo.",
+          "Divida os cuidados da semana com alguém da casa quando possível."
+        ],
+        adaptacao: [
+          "Comedouro elevado evita abaixar até o chão várias vezes ao dia.",
+          "Coleira peitoral distribui melhor a força do que a de pescoço.",
+          "Use pá de cabo longo para limpar o quintal ou a caixa de areia."
+        ]
+      }
     }
   ],
 
@@ -292,5 +474,54 @@ export const DADOS: Dados = {
       "Dor acompanhada de febre, inchaço/vermelhidão na articulação ou perda de peso sem explicação."
     ],
     aviso: "Ferramenta educativa. Não substitui avaliação, diagnóstico ou tratamento por profissional de saúde."
-  }
+  },
+
+  referencias: [
+    {
+      sustenta:
+        "A dor não é só do corpo: ela é uma experiência sensorial e emocional, influenciada por fatores biológicos, psicológicos e sociais. É por isso que este mapa pergunta também pelo medo, pelo sono e pela ajuda em casa, e não só pelo esforço físico.",
+      citacao:
+        "Raja SN, Carr DB, Cohen M, et al. The revised International Association for the Study of Pain definition of pain: concepts, challenges, and compromises. Pain. 2020;161(9):1976-1982.",
+      url: "https://doi.org/10.1097/j.pain.0000000000001939"
+    },
+    {
+      sustenta:
+        "A contribuição própria da Terapia Ocupacional na dor crônica é olhar para a ocupação: o que a pessoa precisa e quer fazer no dia a dia. As estratégias mais usadas são o ritmo da atividade, a adaptação da tarefa, a ergonomia e a conservação de energia, que são os pilares deste mapa.",
+      citacao:
+        "Lagueux É, Dépelteau A, Masse J. Occupational therapy's unique contribution to chronic pain management: a scoping review. Pain Res Manag. 2018;2018:5378451.",
+      url: "https://doi.org/10.1155/2018/5378451"
+    },
+    {
+      sustenta:
+        "Fracionar a tarefa e pausar antes do pico da dor, o chamado pacing, ajuda a reduzir a interferência do cansaço, a rigidez e a oscilação entre fazer demais num dia bom e travar no seguinte. A mesma revisão mostra o limite: o pacing não reduz a intensidade da dor.",
+      citacao:
+        "Guy L, McKinstry C, Bruce C. Effectiveness of pacing as a learned strategy for people with chronic pain: a systematic review. Am J Occup Ther. 2019;73(3):7303205060.",
+      url: "https://doi.org/10.5014/ajot.2019.028555"
+    },
+    {
+      sustenta:
+        "Evitar a atividade por medo da dor está associado a mais dor e mais incapacidade. Por isso as sugestões daqui são para adaptar e voltar aos poucos, e não para parar de fazer.",
+      citacao:
+        "Andrews NE, Strong J, Meredith PJ. Activity pacing, avoidance, endurance, and associations with patient functioning in chronic pain: a systematic review and meta-analysis. Arch Phys Med Rehabil. 2012;93(11):2109-2121.",
+      url: "https://doi.org/10.1016/j.apmr.2012.05.029"
+    },
+    {
+      sustenta:
+        "No SUS, o cuidado da dor crônica combina medicamento, quando indicado, com medidas não medicamentosas, como atividade física e abordagens psicológicas. Este mapa cobre só a parte não medicamentosa, a da vida diária.",
+      citacao:
+        "Brasil. Ministério da Saúde. Portaria Conjunta SAES/SAPS/SECTICS nº 1, de 22 de agosto de 2024: aprova o Protocolo Clínico e Diretrizes Terapêuticas da Dor Crônica.",
+      url: "https://www.gov.br/conitec/pt-br/midias/relatorios/2024/protocolo-clinico-e-diretrizes-terapeuticas-da-dor-cronica/@@display-file/file"
+    },
+    {
+      sustenta:
+        "A organização das atividades em autocuidado, tarefas domésticas, trabalho, lazer e vida na comunidade segue o domínio de ocupações da Terapia Ocupacional.",
+      citacao:
+        "American Occupational Therapy Association. Occupational Therapy Practice Framework: Domain and Process. 4th ed. Am J Occup Ther. 2020;74(Suppl 2):7412410010.",
+      url: "https://doi.org/10.5014/ajot.2020.74S2001"
+    }
+  ],
+
+  limiteEvidencia:
+    "A evidência sobre estratégias de ritmo e adaptação na dor crônica ainda é limitada e de qualidade variada. Este mapa organiza o que a literatura e a prática da Terapia Ocupacional recomendam para a vida diária; ele não promete reduzir a dor e não substitui a avaliação de um profissional, que conhece o seu caso."
+
 };
