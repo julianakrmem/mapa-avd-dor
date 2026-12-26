@@ -1,6 +1,6 @@
 {
   "name": "mapa-avd-dor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Ferramenta educativa de Terapia Ocupacional para adaptar AVDs em pessoas com dor.",
   "author": "Juliana Carmem Costa",
@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"testes/*.test.ts\""
   },
   "dependencies": {
     "next": "^15.5.0",
