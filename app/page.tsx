@@ -27,13 +27,35 @@ export default function Home() {
 
       <main id="conteudo" className="container">
         <MapaAvd />
+
+        <section className="cartao base-cientifica" aria-labelledby="t-base">
+          <h2 id="t-base">Base científica</h2>
+          <p className="base-intro">
+            As sugestões deste mapa vêm de princípios da Terapia Ocupacional e do manejo não
+            farmacológico da dor. Cada fonte abaixo sustenta uma parte do que você vê aqui, e o
+            limite da evidência está dito no fim, sem enfeite.
+          </p>
+          <ol className="referencias">
+            {DADOS.referencias.map((referencia) => (
+              <li key={referencia.url}>
+                <p>{referencia.sustenta}</p>
+                <p className="citacao">
+                  {referencia.citacao}{" "}
+                  <a href={referencia.url} target="_blank" rel="noreferrer">Abrir a fonte</a>
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="limite-evidencia">{DADOS.limiteEvidencia}</p>
+        </section>
       </main>
 
       <footer className="rodape">
         <div className="container rodape-inner">
           <p className="rodape-aviso">{DADOS.atencaoClinica.aviso}</p>
           <p>
-            Projeto acadêmico de Juliana Carmem Costa ·{" "}
+            Projeto de Juliana Carmem Costa, estudante de Medicina (FAG) e de Terapia Ocupacional
+            (UniFatecie) ·{" "}
             <a href="https://github.com/julianakrmem/mapa-avd-dor">código no GitHub</a> · v{DADOS.versao}
           </p>
         </div>

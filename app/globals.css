@@ -305,3 +305,34 @@ details[open] .item-seta { transform: rotate(180deg); }
   .imp-data { margin: .2em 0 0; color: #444; }
   .imp-aviso { margin-top: 1.5em; font-size: 9pt; color: #444; }
 }
+
+/* Fonte ampliada, para quem lê no celular com dor */
+html.fonte-grande { font-size: 118%; }
+
+/* Botão de acessibilidade */
+.acessibilidade { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+
+/* Comece por aqui */
+.comece {
+  background: var(--primaria-clara);
+  border: 1.5px solid var(--primaria);
+  border-radius: var(--raio-sm);
+  padding: 1rem 1.1rem;
+  margin-bottom: .9rem;
+}
+.comece h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--primaria-texto); }
+.comece ol { margin: 0; padding-left: 1.3rem; }
+.comece li { margin-bottom: .35rem; font-weight: 500; }
+.comece p { margin: .6rem 0 0; font-size: .86rem; color: var(--suave); }
+
+/* Base científica */
+.base-cientifica { margin-top: 1.25rem; }
+.base-intro { margin: -.4rem 0 1rem; color: var(--suave); }
+.referencias { margin: 0; padding-left: 1.3rem; display: grid; gap: 1rem; }
+.referencias p { margin: 0 0 .3rem; }
+.referencias .citacao { font-size: .86rem; color: var(--suave); }
+.limite-evidencia {
+  margin: 1.2rem 0 0; padding: .9rem 1rem;
+  background: var(--atencao-bg); border-radius: var(--raio-sm);
+  font-size: .92rem;
+}
