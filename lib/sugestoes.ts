@@ -1,4 +1,4 @@
-import { DADOS, type PilarSugestao } from "@/data/dados";
+import { DADOS, type PilarSugestao } from "../data/dados.ts";
 
 export type Sugestoes = Record<PilarSugestao, string[]>;
 
@@ -26,6 +26,15 @@ export function gerarSugestoes(atividadeId: string | null, demandas: Iterable<st
     sug[p] = [...new Set(sug[p])];
   }
   return sug;
+}
+
+/**
+ * As três sugestões para começar: as específicas da atividade vêm primeiro,
+ * porque são as que falam daquela tarefa, e o resto complementa.
+ */
+export function comecePorAqui(sugestoes: Sugestoes, quantas = 3): string[] {
+  const todas = [...sugestoes.energia, ...sugestoes.adaptacao];
+  return [...new Set(todas)].slice(0, quantas);
 }
 
 /** Texto do plano do dia, pronto para copiar. */
