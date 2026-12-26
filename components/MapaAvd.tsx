@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DADOS, type PilarId } from "@/data/dados";
-import { gerarSugestoes, rotuloDemanda, textoDoPlano, type ItemPlano } from "@/lib/sugestoes";
+import { comecePorAqui, gerarSugestoes, rotuloDemanda, textoDoPlano, type ItemPlano } from "@/lib/sugestoes";
 import Icone from "./Icone";
 import PlanoDoDia from "./PlanoDoDia";
 
 const PERSONALIZADA = "personalizada";
 const CHAVE_STORAGE = "mapa-avd-dor:plano";
+const CHAVE_FONTE = "mapa-avd-dor:fonte-grande";
 
 const categorias = [...new Set(DADOS.atividades.map((a) => a.categoria))];
 const corCategoria = (c: string) => `cat-${categorias.indexOf(c) % 5}`;
@@ -61,6 +62,7 @@ export default function MapaAvd() {
   const [plano, setPlano] = useState<ItemPlano[]>([]);
   const [carregado, setCarregado] = useState(false);
   const [aviso, setAviso] = useState("");
+  const [fonteGrande, setFonteGrande] = useState(false);
   const resultadoRef = useRef<HTMLDivElement>(null);
   const timerAviso = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -69,6 +71,7 @@ export default function MapaAvd() {
     try {
       const salvo = localStorage.getItem(CHAVE_STORAGE);
       if (salvo) setPlano(JSON.parse(salvo));
+      setFonteGrande(localStorage.getItem(CHAVE_FONTE) === "1");
     } catch { /* armazenamento indisponível: segue sem salvar */ }
     setCarregado(true);
   }, []);
@@ -79,6 +82,12 @@ export default function MapaAvd() {
   }, [plano, carregado]);
 
   useEffect(() => () => { if (timerAviso.current) clearTimeout(timerAviso.current); }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("fonte-grande", fonteGrande);
+    if (!carregado) return;
+    try { localStorage.setItem(CHAVE_FONTE, fonteGrande ? "1" : "0"); } catch { /* ignora */ }
+  }, [fonteGrande, carregado]);
 
   const nomeAtual =
     atividadeId === PERSONALIZADA
@@ -167,6 +176,16 @@ export default function MapaAvd() {
 
   return (
     <>
+      <div className="acessibilidade">
+        <button
+          type="button"
+          className="btn btn-fantasma"
+          aria-pressed={fonteGrande}
+          onClick={() => setFonteGrande((v) => !v)}
+        >
+          {fonteGrande ? "Fonte normal" : "Fonte maior"}
+        </button>
+      </div>
       <div className="layout">
         <div className="coluna-principal">
           <Etapa numero={1} feita={Boolean(nomeAtual)} titulo="Qual atividade está difícil?" id="t-etapa1">
@@ -229,10 +248,19 @@ export default function MapaAvd() {
                 {semSugestoes ? (
                   <p className="dica-etapa">Marque na etapa 2 o que mais pesa nessa tarefa para ver as sugestões.</p>
                 ) : (
-                  <div className="pilares">
+                  <>
+                    <div className="comece">
+                      <h3>Comece por aqui</h3>
+                      <ol>
+                        {comecePorAqui(sugestoes).map((s) => <li key={s}>{s}</li>)}
+                      </ol>
+                      <p>Três coisas para testar primeiro. O resto, abaixo, é complemento.</p>
+                    </div>
+                    <div className="pilares">
                     <CartaoPilar key={`e-${nomeAtual}`} id="energia" itens={sugestoes.energia} limite={LIMITE_INICIAL} />
-                    <CartaoPilar key={`a-${nomeAtual}`} id="adaptacao" itens={sugestoes.adaptacao} limite={LIMITE_INICIAL} />
-                  </div>
+                      <CartaoPilar key={`a-${nomeAtual}`} id="adaptacao" itens={sugestoes.adaptacao} limite={LIMITE_INICIAL} />
+                    </div>
+                  </>
                 )}
 
                 <CartaoPilar id="atencao" itens={DADOS.atencaoClinica.geral}>
